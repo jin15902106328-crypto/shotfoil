@@ -1,13 +1,15 @@
 # FramePeak by Shotfoil
 
-**Compare two videos offline.** FramePeak ranks the biggest visual changes it samples. Click a peak to jump to that moment in both clips. Your videos stay on your computer.
+**Compare two videos offline.** FramePeak samples both clips and ranks the largest visual differences. Click a peak to see that moment in both videos. Your videos stay on your computer.
 
-**[Download FramePeak.html (2.32 MiB)](https://github.com/lateyoungcrypto/shotfoil/releases/download/v0.2.0/FramePeak.html)** · [简体中文](README.zh-CN.md) · [How it works](renderdiff/README.md)
+**[Download FramePeak.html (2.32 MiB)](https://github.com/lateyoungcrypto/shotfoil/releases/download/v0.2.0/FramePeak.html)** · **[15-second demo (MP4)](https://raw.githubusercontent.com/lateyoungcrypto/shotfoil/main/docs/FramePeak-by-Shotfoil-15s.mp4)** · [简体中文](README.zh-CN.md) · [How it works](renderdiff/README.md)
 
 Open the file in desktop Chrome or Edge with H.264 support. No installation or account needed.
 
+[![15-second FramePeak demo: the split view shows a copper ring crossing the moon in B. The graph peaks at frame 40.](docs/FramePeak-by-Shotfoil.webp)](https://raw.githubusercontent.com/lateyoungcrypto/shotfoil/main/docs/FramePeak-by-Shotfoil-15s.mp4)
+
 - **Try the built-in pair.** Choose **Find the changed frames**. For five frames, a copper ring passes in front of the moon instead of behind it. Drag the divider across the moon, then turn on **Difference** to isolate the ring.
-- **Check your own edit.** Drop in two videos with matching framing and the same constant frame rate. Select the actual rate (24, 25, 30, 50 or 60 fps) and click **Analyze pair**.
+- **Check your own edit.** Drop in two videos with matching framing and the same constant frame rate. **Set the frame rate manually** (24, 25, 30, 50 or 60 fps), then click **Analyze pair**. FramePeak defaults to 24 fps and does not detect the rate.
 
 FramePeak samples up to 720 positions, so it can miss brief changes in longer clips. Peaks show pixel differences, not necessarily mistakes. [Five-frame test](renderdiff/demo/README.md) · [Source ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip) (open `renderdiff/index.html` after extraction)
 

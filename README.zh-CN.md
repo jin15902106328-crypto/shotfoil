@@ -2,12 +2,14 @@
 
 **离线对比两版视频。** FramePeak 对两版画面同步采样，按差异大小列出峰值。点击峰值，两条视频就会同步跳到对应画面。全程本地处理，不上传视频。
 
-**[下载 FramePeak.html（2.32 MiB）](https://github.com/lateyoungcrypto/shotfoil/releases/download/v0.2.0/FramePeak.html)** · [English](README.md) · [方法与操作](renderdiff/README.md)
+**[下载 FramePeak.html（2.32 MiB）](https://github.com/lateyoungcrypto/shotfoil/releases/download/v0.2.0/FramePeak.html)** · **[15 秒操作演示（MP4）](https://raw.githubusercontent.com/lateyoungcrypto/shotfoil/main/docs/FramePeak-by-Shotfoil-15s.mp4)** · [English](README.md) · [方法与操作](renderdiff/README.md)
 
 用支持 H.264 的桌面版 Chrome 或 Edge 打开这个文件，不用安装或登录。
 
+[![FramePeak 15 秒操作演示：分屏显示 B 版铜色星环穿过月面，差异峰值在第 40 帧。](docs/FramePeak-by-Shotfoil.webp)](https://raw.githubusercontent.com/lateyoungcrypto/shotfoil/main/docs/FramePeak-by-Shotfoil-15s.mp4)
+
 - **先试内置样片。** 点「试看示例，找出变化帧」。本应被月球挡住的铜色星环穿到了前面，只持续了 5 帧。把分隔线拖过月面，再打开「差值图」，就能单独看到变化的那段弧线。
-- **再看自己的片子。** 拖入两条构图一致、恒定帧率相同的视频，选择实际帧率（24、25、30、50 或 60 fps），点「分析两版」。
+- **再看自己的片子。** 拖入两条构图一致、恒定帧率相同的视频，**手动选择实际帧率**（24、25、30、50 或 60 fps），再点「分析两版」。默认值是 24 fps，不会自动识别。
 
 FramePeak 最多采样 720 个位置，长片可能漏掉短暂变化。峰值表示像素有差异，是否穿帮由你判断。[五帧样片说明](renderdiff/demo/README.md) · [下载源码 ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip)（解压后打开 `renderdiff/index.html`）
 
