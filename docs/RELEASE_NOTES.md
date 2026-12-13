@@ -1,6 +1,16 @@
-# Shotfoil 0.1.1
+# Shotfoil 0.2.0
 
 [Quickstart](../README.md) · [中文快速上手](../README.zh-CN.md) · [Six-second example](../explorer/orrery.mp4)
+
+## FramePeak by Shotfoil
+
+Open `renderdiff/index.html` in the extracted source or use the standalone `FramePeak.html`. Select **Find the changed frames** for a three-second, five-frame [control experiment](../renderdiff/demo/README.md). Drop two clips to compare your own versions. A synchronized wipe, difference view, timeline, ranked peaks and a filename-free JSON report run locally without a server or upload.
+
+For H.264 MP4, use a desktop Chromium build with that codec. Match the framing and constant frame rate (24, 25, 30, 50 or 60 fps). A whole-frame offset can compensate for a different start. Only the overlap is sampled, at most 720 positions. This can miss brief changes. Color conversion and encoding can affect scores. No audio comparison or automatic defect judgment. [Controls, method and tests](../renderdiff/README.md)
+
+**中文版：** 在浏览器打开单文件 FramePeak.html 或解压后的 `renderdiff/index.html`，试找金色星环遮挡关系变化的 5 帧。再拖入两版同构图、相同恒定帧率的本地视频，同步定位、拖动对比、查看差值图。不上传素材，JSON 报告不含文件名。长片抽样可能漏检，是否穿帮由人判断。
+
+## Earlier: Shotfoil 0.1.1
 
 **New in 0.1.1:** Recut the bundled movie in one command without compiling or downloading a plan. The English and Chinese editor now show where to save `plan.json` and use the same output directory as the quickstart. The renderer and export formats are unchanged.
 

@@ -2,6 +2,16 @@
 
 [简体中文](README.zh-CN.md) · [Demo MP4](explorer/orrery.mp4) · [C++ scene](examples/tidal-orrery/main.cpp) · [Agent skill](skills/shotfoil/SKILL.md) · [Release notes](docs/RELEASE_NOTES.md)
 
+## [FramePeak by Shotfoil](renderdiff/README.md) · Compare two videos offline
+
+**[Get the source ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip)** and open `renderdiff/index.html` after extraction. Or look for the single-file `FramePeak.html` in [Releases](https://github.com/lateyoungcrypto/shotfoil/releases). No install, account or uploads.
+
+Choose **Find the changed frames**. A copper ring crosses the moon for five frames. Drag the divider, click a spike to seek both clips, then turn on **Difference**. Drop in your own pair to repeat the test.
+
+Use a desktop Chromium browser with H.264 support and matching framing and constant frame rates (24/25/30/50/60 fps). Up to 720 samples: longer clips can hide brief changes. FramePeak measures pixel differences, not defects. [Method and controls](renderdiff/README.md) · [Five-frame test](renderdiff/demo/README.md)
+
+## Make a shot
+
 **Find a look, write a shot brief, then open the C++ and change the shot.** Shotfoil pairs a local style browser with an editable renderer. Start with the original six-second scene below, or connect the 630-style [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) library.
 
 [![Two renders of Tidal Orrery. The left moon has radius 0.185; the right moon has radius 0.115. More of the far ring is visible on the right.](docs/eclipse-ab.webp)](explorer/orrery.mp4)

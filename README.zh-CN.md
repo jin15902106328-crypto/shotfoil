@@ -2,6 +2,16 @@
 
 [English](README.md) · [看示例 MP4](explorer/orrery.mp4) · [看 C++ 源码](examples/tidal-orrery/main.cpp) · [智能体工作流](skills/shotfoil/SKILL.md) · [版本说明](docs/RELEASE_NOTES.md)
 
+## [FramePeak by Shotfoil](renderdiff/README.md) · 离线对比两版视频
+
+**[下载源码 ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip)**，解压后用浏览器打开 `renderdiff/index.html`。也可在[发布页](https://github.com/lateyoungcrypto/shotfoil/releases)查找单文件版 `FramePeak.html`。不用安装、登录或上传视频。
+
+点「试看示例，找出变化帧」。本应被月球挡住的金色星环有 5 帧穿到了前面。拖动分隔线，点击峰值同步定位，再打开「差值图」看看。也可以拖入自己的两条视频。
+
+建议使用支持 H.264 的桌面 Chromium 浏览器。两版构图和恒定帧率需一致（24/25/30/50/60 fps）。最多采样 720 个位置，长片可能漏掉短暂变化。像素差异不等于穿帮。[方法与操作](renderdiff/README.md) · [五帧样片说明](renderdiff/demo/README.md)
+
+## 制作镜头
+
 **挑风格，写分镜，改代码再拍一条。** Shotfoil 把本地风格浏览器和 C++ 渲染工具放在一起。先试试下面这段 6 秒原创短片，也可以接入 [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) 的 630 种风格。
 
 [![《潮汐星仪》双版本对照：左侧月球半径 0.185，右侧 0.115，右侧能看到更多后方星环。](docs/eclipse-ab.webp)](explorer/orrery.mp4)

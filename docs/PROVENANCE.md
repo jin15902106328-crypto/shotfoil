@@ -1,4 +1,10 @@
-# C++ 3D Styles: provenance and distribution
+# Provenance and distribution
+
+## FramePeak by Shotfoil
+
+The [offline comparison tool](../renderdiff/README.md) is original Shotfoil code under the [Shotfoil MIT license](../LICENSE). The two embedded movies and poster are derived solely from Shotfoil’s own [Tidal Orrery scene](../examples/tidal-orrery/main.cpp). The comparison pair does not use the optional C++ 3D Styles library or third-party footage. [Rebuild the pair](../renderdiff/demo/README.md#reproduce-the-pair) or inspect its [checksums and test interval](../renderdiff/demo/truth.json).
+
+## C++ 3D Styles
 
 **Copyright (c) 2026 petergpt and contributors.** The original C++ 3D Styles library is a separate project. Its [MIT notice](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/LICENSE) must accompany copies or substantial portions. Retain the full notice, not merely a link. The optional importer places the notice in the imported library’s root as `LICENSE`.
 

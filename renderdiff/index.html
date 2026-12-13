@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>FramePeak by Shotfoil</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="demo.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="compareIcon" viewBox="0 0 24 24"><path d="M10 4H3v16h7m4-16h7v16h-7M12 2v20"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8Z"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></symbol>
+  <symbol id="prevIcon" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7Z"/></symbol>
+  <symbol id="nextIcon" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></symbol>
+  <symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="fileIcon" viewBox="0 0 24 24"><path d="M12 17V4M7 9l5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="swapIcon" viewBox="0 0 24 24"><path d="M6 18V4m-4 4 4-4 4 4m8-2v14m-4-4 4 4 4-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+<header>
+  <div class="shell bar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 34 28" aria-hidden="true">
+        <path d="M0 0h17L8 28H0z" fill="#f6bc72"/>
+        <path d="M21 0h13v28H12z" fill="#8cddd3"/>
+      </svg>
+      FramePeak <span>by Shotfoil</span>
+    </div>
+    <div class="headtools">
+      <span class="private" data-i="local">Local only · No uploads</span>
+      <button id="reset" class="plain" hidden data-i="reset">Reset</button>
+      <button id="language" class="ghost">中文</button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <noscript>Enable JavaScript to compare videos locally.</noscript>
+  <div class="heading">
+    <h1 id="headline" data-i="title">What changed between renders?</h1>
+    <div class="key"><kbd>←</kbd><kbd>→</kbd> <span data-i="step">Step</span><kbd data-i="space">Space</kbd> <span data-i="play">Play</span></div>
+  </div>
+  <div class="work">
+    <section class="monitor">
+      <div id="stage">
+        <video id="videoB" playsinline muted preload="auto" aria-label="B"></video>
+        <video id="videoA" playsinline muted preload="auto" aria-label="A"></video>
+        <canvas id="freeze" hidden></canvas>
+        <canvas id="diffFrame" hidden></canvas>
+        <div id="welcome">
+          <img id="poster" alt="">
+          <div class="teaser">
+            <div class="overline" data-i="demoCaption">Tidal Orrery · 72 frames</div>
+            <p data-i="tryStory">One ring slips in front of the moon.</p>
+            <button id="demo" class="primary"><svg><use href="#playIcon"/></svg><span data-i="demo">Find the changed frames</span></button>
+          </div>
+        </div>
+        <div id="sides" hidden>
+          <div class="slate left"><b>A</b><span id="frameA"></span></div>
+          <div class="slate right"><b>B</b><span id="frameB"></span></div>
+          <div class="divider"><span>‹&nbsp;›</span></div>
+          <input type="range" id="wipe" min="0" max="100" value="50" data-label="wipe" aria-label="Wipe between A and B">
+        </div>
+        <span id="gain" hidden data-i="gain">Absolute RGB ×4</span>
+        <div id="busyLayer" hidden><div class="spinner"></div><strong id="progressText"></strong><progress id="progress"></progress></div>
+      </div>
+      <div id="transport" hidden>
+        <div class="group">
+          <button id="prev" class="icon" data-label="prev"><svg><use href="#prevIcon"/></svg></button>
+          <button id="play" class="icon" data-label="play"><svg><use id="playShape" href="#playIcon"/></svg></button>
+          <button id="next" class="icon" data-label="next"><svg><use href="#nextIcon"/></svg></button>
+        </div>
+        <input id="scrub" min="0" max="1" value="0" type="range" data-label="seek" aria-label="Seek A">
+        <output id="time">0.000 s</output>
+        <button id="delta" class="ghost" aria-pressed="false"><svg><use href="#compareIcon"/></svg><span data-i="delta">Difference</span></button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <span id="status" role="status"></span>
+        <span id="currentScore"></span>
+      </div>
+      <div id="alert" role="alert" hidden></div>
+    </section>
+    <aside id="inputs">
+      <div class="section-head"><h2 data-i="choose">Your two clips</h2><button id="swap" class="icon" data-label="swap" disabled><svg><use href="#swapIcon"/></svg></button></div>
+      <div id="files">
+        <label class="file">
+          <b>A</b><span class="clip"><strong id="nameA" data-i="before">Choose before</strong><small id="metaA"></small></span>
+          <svg><use href="#plus"/></svg><input id="fileA" type="file" accept="video/*,.mp4,.webm,.mov" data-label="before">
+        </label>
+        <label class="file">
+          <b>B</b><span class="clip"><strong id="nameB" data-i="after">Choose after</strong><small id="metaB"></small></span>
+          <svg><use href="#plus"/></svg><input id="fileB" type="file" accept="video/*,.mp4,.webm,.mov" data-label="after">
+        </label>
+        <label id="drop" class="plain"><svg><use href="#fileIcon"/></svg><span data-i="drop">Drop two videos or choose both</span><input id="pair" type="file" accept="video/*,.mp4,.webm,.mov" multiple data-label="drop"></label>
+      </div>
+      <div class="settings">
+        <label><span data-i="fps">Frame rate</span>
+          <select id="fps"><option>24</option><option>25</option><option>30</option><option>50</option><option>60</option></select>
+        </label>
+        <label><span data-i="offset">B offset · frames</span><input id="offset" type="number" min="-100000" max="100000" step="1" value="0" inputmode="numeric"></label>
+      </div>
+      <p id="alignment" data-i="alignment">Use matching framing and constant fps. +1 compares A0 with B1.</p>
+      <button class="primary" id="scan" disabled><span data-i="scan">Analyze pair</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+      <button class="ghost" id="cancel" hidden data-i="cancel">Cancel analysis</button>
+      <button class="plain" id="sampleAgain" hidden data-i="sampleAgain">Load the built-in pair</button>
+    </aside>
+  </div>
+  <div class="results" id="results" hidden>
+    <section class="trace">
+      <div class="section-head"><h2 data-i="trace">Change over time</h2><span id="summary"></span></div>
+      <div id="chart"><canvas id="timeline" tabindex="0" role="slider" data-label="graph"></canvas>
+        <div id="tooltip" hidden></div>
+      </div>
+      <div class="endpoints"><span id="rangeStart"></span><span data-i="rgb">Mean RGB difference · %</span><span id="rangeEnd"></span></div>
+    </section>
+    <section class="ranking">
+      <div class="section-head">
+        <h2 data-i="peaks">Largest changes</h2>
+        <button id="report" class="plain" data-label="report"><svg><use href="#downloadIcon"/></svg>JSON</button>
+      </div>
+      <div id="peaks"></div>
+    </section>
+  </div>
+  <footer>
+    <details id="method">
+      <summary data-i="method">How the score works</summary>
+      <div><p data-i="metricText"></p><p data-i="limits"></p><p data-i="privacy"></p></div>
+    </details>
+    <p id="warning" data-i="warning">A pixel change is not a bug verdict.</p>
+  </footer>
+</main>
+</body></html>

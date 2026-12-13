@@ -1,5 +1,11 @@
 # Reproduce the release checks
 
+## FramePeak 0.2.0
+
+Run the [browser gate](../renderdiff/README.md#build-and-test) on the standalone HTML or `renderdiff/index.html`. It compares the [original control pair](../renderdiff/demo/README.md), identical clips, renamed copies, independent synthetic changes, and mismatched inputs. It also checks local-only requests, seeks, playback, cancellation, report contents, and desktop and mobile-sized layouts in Chromium. A narrow viewport is not a native phone test.
+
+## C++ library and original renderer
+
 The library and the original demo have different coverage. A generated plan is not a movie, and the presence of C++ is not a successful encode.
 
 | Check | Coverage in the pinned edition |

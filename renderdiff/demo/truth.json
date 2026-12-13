@@ -1,0 +1,170 @@
+{
+  "name": "Tidal Orrery / camera-pass depth order",
+  "fixture": "Far copper ring incorrectly visible in front of the moon; reflection unchanged.",
+  "indexing": "zero-based; times follow frame start; stop is exclusive",
+  "width": 640,
+  "height": 360,
+  "fps": 24,
+  "frames": 72,
+  "audio": false,
+  "first_frame": 36,
+  "last_frame_inclusive": 40,
+  "start_seconds": "36/24",
+  "stop_seconds_exclusive": "41/24",
+  "duration_seconds": "5/24",
+  "poster": "after.mp4 frame 37",
+  "padded_region_xyxy_inclusive": [
+    240,
+    48,
+    399,
+    144
+  ],
+  "metric": "Max absolute RGB channel delta per pixel (8-bit).",
+  "raw_rgb24": {
+    "threshold": 1,
+    "identical_count": 67,
+    "changed": [
+      {
+        "index": 36,
+        "pts": "36/24",
+        "pixels_any": 4615,
+        "pixels_at_threshold": 4615,
+        "threshold_bbox_xyxy_inclusive": [
+          259,
+          57,
+          387,
+          127
+        ],
+        "maximum_channel_delta_outside_padded_region": 0
+      },
+      {
+        "index": 37,
+        "pts": "37/24",
+        "pixels_any": 4689,
+        "pixels_at_threshold": 4689,
+        "threshold_bbox_xyxy_inclusive": [
+          259,
+          56,
+          386,
+          127
+        ],
+        "maximum_channel_delta_outside_padded_region": 0
+      },
+      {
+        "index": 38,
+        "pts": "38/24",
+        "pixels_any": 4701,
+        "pixels_at_threshold": 4701,
+        "threshold_bbox_xyxy_inclusive": [
+          259,
+          56,
+          387,
+          127
+        ],
+        "maximum_channel_delta_outside_padded_region": 0
+      },
+      {
+        "index": 39,
+        "pts": "39/24",
+        "pixels_any": 4639,
+        "pixels_at_threshold": 4639,
+        "threshold_bbox_xyxy_inclusive": [
+          258,
+          56,
+          386,
+          128
+        ],
+        "maximum_channel_delta_outside_padded_region": 0
+      },
+      {
+        "index": 40,
+        "pts": "40/24",
+        "pixels_any": 4655,
+        "pixels_at_threshold": 4655,
+        "threshold_bbox_xyxy_inclusive": [
+          258,
+          55,
+          385,
+          127
+        ],
+        "maximum_channel_delta_outside_padded_region": 0
+      }
+    ]
+  },
+  "decoded_rgb24": {
+    "threshold": 24,
+    "identical_count": 67,
+    "changed": [
+      {
+        "index": 36,
+        "pts": "36/24",
+        "pixels_any": 8496,
+        "pixels_at_threshold": 3626,
+        "threshold_bbox_xyxy_inclusive": [
+          261,
+          63,
+          383,
+          125
+        ],
+        "maximum_channel_delta_outside_padded_region": 3
+      },
+      {
+        "index": 37,
+        "pts": "37/24",
+        "pixels_any": 9056,
+        "pixels_at_threshold": 3691,
+        "threshold_bbox_xyxy_inclusive": [
+          259,
+          61,
+          383,
+          125
+        ],
+        "maximum_channel_delta_outside_padded_region": 5
+      },
+      {
+        "index": 38,
+        "pts": "38/24",
+        "pixels_any": 8742,
+        "pixels_at_threshold": 3711,
+        "threshold_bbox_xyxy_inclusive": [
+          262,
+          62,
+          383,
+          127
+        ],
+        "maximum_channel_delta_outside_padded_region": 3
+      },
+      {
+        "index": 39,
+        "pts": "39/24",
+        "pixels_any": 8611,
+        "pixels_at_threshold": 3691,
+        "threshold_bbox_xyxy_inclusive": [
+          263,
+          61,
+          382,
+          125
+        ],
+        "maximum_channel_delta_outside_padded_region": 3
+      },
+      {
+        "index": 40,
+        "pts": "40/24",
+        "pixels_any": 8999,
+        "pixels_at_threshold": 3723,
+        "threshold_bbox_xyxy_inclusive": [
+          263,
+          61,
+          383,
+          125
+        ],
+        "maximum_channel_delta_outside_padded_region": 4
+      }
+    ]
+  },
+  "sha256": {
+    "before.mp4": "e6d3b2fcdeb0578c786261ab75b46dbb936408c159dfe17dc1313cc3928396b8",
+    "after.mp4": "9080f50e6e59aa3b5137edf71ddf62b914ceac1d8881e732d91a09f8fa40ba44",
+    "poster.webp": "7d10a10f60f2c7343fd8d9e2df7d7545d7789fbfd1bc5b0bc253c5b5639274fc"
+  }
+}
