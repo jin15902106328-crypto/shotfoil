@@ -1,16 +1,19 @@
-# Shotfoil
+# FramePeak by Shotfoil
 
-[English](README.md) · [看示例 MP4](explorer/orrery.mp4) · [看 C++ 源码](examples/tidal-orrery/main.cpp) · [智能体工作流](skills/shotfoil/SKILL.md) · [版本说明](docs/RELEASE_NOTES.md)
+**离线对比两版视频。** FramePeak 对两版画面同步采样，按差异大小列出峰值。点击峰值，两条视频就会同步跳到对应画面。全程本地处理，不上传视频。
 
-## [FramePeak by Shotfoil](renderdiff/README.md) · 离线对比两版视频
+**[下载 FramePeak.html（2.32 MiB）](https://github.com/lateyoungcrypto/shotfoil/releases/download/v0.2.0/FramePeak.html)** · [English](README.md) · [方法与操作](renderdiff/README.md)
 
-**[下载源码 ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip)**，解压后用浏览器打开 `renderdiff/index.html`。也可在[发布页](https://github.com/lateyoungcrypto/shotfoil/releases)查找单文件版 `FramePeak.html`。不用安装、登录或上传视频。
+用支持 H.264 的桌面版 Chrome 或 Edge 打开这个文件，不用安装或登录。
 
-点「试看示例，找出变化帧」。本应被月球挡住的金色星环有 5 帧穿到了前面。拖动分隔线，点击峰值同步定位，再打开「差值图」看看。也可以拖入自己的两条视频。
+- **先试内置样片。** 点「试看示例，找出变化帧」。本应被月球挡住的铜色星环穿到了前面，只持续了 5 帧。把分隔线拖过月面，再打开「差值图」，就能单独看到变化的那段弧线。
+- **再看自己的片子。** 拖入两条构图一致、恒定帧率相同的视频，选择实际帧率（24、25、30、50 或 60 fps），点「分析两版」。
 
-建议使用支持 H.264 的桌面 Chromium 浏览器。两版构图和恒定帧率需一致（24/25/30/50/60 fps）。最多采样 720 个位置，长片可能漏掉短暂变化。像素差异不等于穿帮。[方法与操作](renderdiff/README.md) · [五帧样片说明](renderdiff/demo/README.md)
+FramePeak 最多采样 720 个位置，长片可能漏掉短暂变化。峰值表示像素有差异，是否穿帮由你判断。[五帧样片说明](renderdiff/demo/README.md) · [下载源码 ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip)（解压后打开 `renderdiff/index.html`）
 
 ## 制作镜头
+
+[《潮汐星仪》MP4](explorer/orrery.mp4) · [看 C++ 源码](examples/tidal-orrery/main.cpp) · [智能体工作流](skills/shotfoil/SKILL.md) · [版本说明](docs/RELEASE_NOTES.md)
 
 **挑风格，写分镜，改代码再拍一条。** Shotfoil 把本地风格浏览器和 C++ 渲染工具放在一起。先试试下面这段 6 秒原创短片，也可以接入 [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) 的 630 种风格。
 

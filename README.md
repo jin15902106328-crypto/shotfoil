@@ -1,16 +1,19 @@
-# Shotfoil
+# FramePeak by Shotfoil
 
-[简体中文](README.zh-CN.md) · [Demo MP4](explorer/orrery.mp4) · [C++ scene](examples/tidal-orrery/main.cpp) · [Agent skill](skills/shotfoil/SKILL.md) · [Release notes](docs/RELEASE_NOTES.md)
+**Compare two videos offline.** FramePeak ranks the biggest visual changes it samples. Click a peak to jump to that moment in both clips. Your videos stay on your computer.
 
-## [FramePeak by Shotfoil](renderdiff/README.md) · Compare two videos offline
+**[Download FramePeak.html (2.32 MiB)](https://github.com/lateyoungcrypto/shotfoil/releases/download/v0.2.0/FramePeak.html)** · [简体中文](README.zh-CN.md) · [How it works](renderdiff/README.md)
 
-**[Get the source ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip)** and open `renderdiff/index.html` after extraction. Or look for the single-file `FramePeak.html` in [Releases](https://github.com/lateyoungcrypto/shotfoil/releases). No install, account or uploads.
+Open the file in desktop Chrome or Edge with H.264 support. No installation or account needed.
 
-Choose **Find the changed frames**. A copper ring crosses the moon for five frames. Drag the divider, click a spike to seek both clips, then turn on **Difference**. Drop in your own pair to repeat the test.
+- **Try the built-in pair.** Choose **Find the changed frames**. For five frames, a copper ring passes in front of the moon instead of behind it. Drag the divider across the moon, then turn on **Difference** to isolate the ring.
+- **Check your own edit.** Drop in two videos with matching framing and the same constant frame rate. Select the actual rate (24, 25, 30, 50 or 60 fps) and click **Analyze pair**.
 
-Use a desktop Chromium browser with H.264 support and matching framing and constant frame rates (24/25/30/50/60 fps). Up to 720 samples: longer clips can hide brief changes. FramePeak measures pixel differences, not defects. [Method and controls](renderdiff/README.md) · [Five-frame test](renderdiff/demo/README.md)
+FramePeak samples up to 720 positions, so it can miss brief changes in longer clips. Peaks show pixel differences, not necessarily mistakes. [Five-frame test](renderdiff/demo/README.md) · [Source ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip) (open `renderdiff/index.html` after extraction)
 
 ## Make a shot
+
+[Tidal Orrery MP4](explorer/orrery.mp4) · [C++ scene](examples/tidal-orrery/main.cpp) · [Agent skill](skills/shotfoil/SKILL.md) · [Release notes](docs/RELEASE_NOTES.md)
 
 **Find a look, write a shot brief, then open the C++ and change the shot.** Shotfoil pairs a local style browser with an editable renderer. Start with the original six-second scene below, or connect the 630-style [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) library.
 
