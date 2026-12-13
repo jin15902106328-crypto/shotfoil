@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>Shotfoil · Style desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <script id="catalog" type="application/json">[]</script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="shape-pin" viewBox="0 0 24 24">
+      <path d="M6 20.8V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5v16.3l-6-4.3z"/>
+    </symbol>
+    <symbol id="shape-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="shape-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3H5.4A1.5 1.5 0 0 0 4 4.5v10A1.5 1.5 0 0 0 5.5 16H6"/></symbol>
+    <symbol id="shape-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="shape-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8-.5h8"/></symbol>
+    <symbol id="shape-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="shape-filter" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <a href="#demo" id="brand">
+        <svg width="36" height="31" viewBox="0 0 40 34" aria-hidden="true">
+          <path fill="currentColor" d="M9 1H40L34 9H3ZM6 13H35L29 21H0ZM5 25H25L19 33H0Z"/>
+        </svg>
+        Shotfoil
+      </a>
+      <span class="subbrand" data-t="desk">Style desk</span>
+      <nav>
+        <button id="guide"><span class="dot"></span><span id="status"></span></button>
+        <button id="language">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to use Shotfoil. No server is required.</noscript>
+    <section id="viewer" aria-labelledby="title">
+      <div class="monitor">
+        <div class="screen" id="screen"></div>
+        <div class="transport">
+          <button id="compare" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6"/></svg><span id="compareText"></span></button>
+          <span id="format"></span>
+          <div id="palette"></div>
+          <div id="paging" hidden>
+            <button id="prev"><svg class="ico flip"><use href="#shape-right"/></svg></button>
+            <button id="next"><svg class="ico"><use href="#shape-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="heading">
+          <span class="kicker" id="scene"></span>
+          <button id="pin" aria-pressed="false"><svg class="ico"><use href="#shape-pin"/></svg></button>
+        </div>
+        <h1 id="title"></h1>
+        <p id="mechanism"></p>
+        <dl id="facts"></dl>
+        <div class="actions">
+          <button class="primary" id="brief"><svg class="ico"><use href="#shape-copy"/></svg><span data-t="brief">Make a brief</span></button>
+          <button class="secondary" id="commands"><svg class="ico"><use href="#shape-terminal"/></svg><span data-t="commands">Commands</span></button>
+        </div>
+        <div class="aux">
+          <button class="textlink" id="editCut"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5v10H4zm9 0h7v10h-7zM11 3v18"/></svg><span data-t="editCut">Edit timing</span></button>
+          <a id="recipe" target="_blank" rel="noopener noreferrer" hidden data-t="recipe">Open local recipe ↗</a>
+        </div>
+      </div>
+    </section>
+    <section id="timeline" hidden>
+      <div class="bar">
+        <h2 data-t="strip">Frame strip</h2>
+        <span class="counter" id="runtime"></span>
+        <button class="textlink" id="add">
+          <span data-t="add">Add a local library</span> <svg class="ico"><use href="#shape-right"/></svg>
+        </button>
+      </div>
+      <div id="frames"></div>
+    </section>
+    <section id="library" hidden>
+      <div class="bar">
+        <h2 data-t="sheet">Contact sheet</h2>
+        <span class="counter" aria-live="polite" id="count"></span>
+        <div class="tools">
+          <label class="search">
+            <svg class="ico"><use href="#shape-search"/></svg>
+            <input type="search" id="search" maxlength="160" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button id="filter" class="secondary">
+            <svg class="ico"><use href="#shape-filter"/></svg><span id="filterText"></span>
+          </button>
+          <button id="pinned" class="secondary" aria-pressed="false">
+            <svg class="ico"><use href="#shape-pin"/></svg><span id="pinCount"></span>
+          </button>
+        </div>
+      </div>
+      <div id="applied"></div>
+      <div id="cards"></div>
+      <div id="empty" hidden>
+        <p data-t="empty">No matches in this selection.</p>
+        <button class="secondary" data-t="reset" id="reset">Clear filters</button>
+      </div>
+      <button id="more" class="secondary" data-t="more" hidden>Load more</button>
+    </section>
+    <footer>
+      <span data-t="local">Local workspace</span>
+      <span id="credit"></span>
+      <span data-t="keys" id="keys">← → Browse · / Search · B Bookmark</span>
+    </footer>
+  </main>
+  <dialog id="drawer" aria-labelledby="panelTitle">
+    <div class="bar">
+      <h2 id="panelTitle"></h2>
+      <button id="close"><svg class="ico"><use href="#shape-close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "id": "demo",
+  "name": "Tidal Orrery · Inverted tide",
+  "fps": 24,
+  "aspect": "16:9",
+  "seconds": 6,
+  "beats": [
+    {
+      "label": "Open halfway through the orbit",
+      "start": 0,
+      "end": 47,
+      "source_start": 48,
+      "transition": "cut",
+      "overlay": "I   /   HIGH WATER"
+    },
+    {
+      "label": "Dip into the start of the loop",
+      "start": 48,
+      "end": 95,
+      "source_start": 0,
+      "transition": "dip",
+      "overlay": ""
+    },
+    {
+      "label": "Return to the final arc",
+      "start": 96,
+      "end": 143,
+      "source_start": 96,
+      "transition": "cut",
+      "overlay": "II   /   EBB"
+    }
+  ]
+}

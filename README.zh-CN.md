@@ -1,0 +1,90 @@
+# Shotfoil
+
+[English](README.md) · [看示例 MP4](explorer/orrery.mp4) · [看 C++ 源码](examples/tidal-orrery/main.cpp) · [智能体工作流](skills/shotfoil/SKILL.md) · [版本说明](docs/RELEASE_NOTES.md)
+
+**挑风格，写分镜，改代码再拍一条。** Shotfoil 把本地风格浏览器和 C++ 渲染工具放在一起。先试试下面这段 6 秒原创短片，也可以接入 [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) 的 630 种风格。
+
+[![《潮汐星仪》双版本对照：左侧月球半径 0.185，右侧 0.115，右侧能看到更多后方星环。](docs/eclipse-ab.webp)](explorer/orrery.mp4)
+
+《潮汐星仪》｜机位和时序不动，只改了 `MOON_RADIUS`。看冰蓝色星环在哪儿被月球挡住。
+
+## 不装开发环境，先看一遍
+
+- **源码目录或 GitHub 源码包**：如有压缩先解压，在浏览器打开 `explorer/index.html`，离线看原创示例。
+- **完整离线包**：解压后打开 `OPEN.html` 浏览随包提供的风格库。请保留旁边的隐藏目录 `.rushes/`。
+
+点右上角「中文」切换界面。在原创示例中点「对比」，拖动滑块查看第 36 帧的变化。选「制作导演单」写下镜头想法，选「运行命令」查看对应的命令行示例。
+
+![Shotfoil 镜头风格台：潮汐星仪预览、镜头参数和时间切片](docs/explorer.png)
+
+## 不编译，先动手剪一刀
+
+打开 `explorer/index.html`，选「编辑节奏」。选择 **6 秒、16:9**，勾选 **倒序取材**，把第二段的转场改为「淡入淡出」。点「下载 plan.json」，把文件放在 `rushes.py` 旁边。
+
+在解压后的根目录运行以下命令。需要 Python 3.10 或更高版本、带 `libx264` 的 FFmpeg 和 `ffprobe`，无需安装 pip 依赖。
+
+```sh
+python3 rushes.py cut plan.json --plate explorer/orrery.mp4 --out edit-01
+```
+
+播放 `edit-01/cut.mp4`，第二段开始时画面会短暂淡黑。省略 `--plate` 只导出剪辑文件。[剪辑说明](docs/MOTION.md)
+
+## 改 C++，再拍一条
+
+这一步请用 Linux、macOS 或 WSL2，并在上述工具之外准备支持 C++20 的 `g++` 或 `clang++`。
+
+```sh
+python3 rushes.py doctor
+python3 rushes.py render demo --out take-a.mp4
+python3 rushes.py extract demo study-demo
+```
+
+打开 `study-demo/src/main.cpp`，只改这一行：
+
+```diff
+-constexpr float MOON_RADIUS = 0.185f;
++constexpr float MOON_RADIUS = 0.115f;
+```
+
+```sh
+python3 study-demo/render.py --out take-b.mp4
+```
+
+把两条片子都停在 **1.5 秒**（从 0 编号的第 36 帧）对比。默认输出 960 × 540 的无声 H.264 MP4，24 fps，共 144 帧。只想确认工具能跑通，可以给渲染命令加 `--width 320 --frames 3`。每次请用新的输出名。
+
+## 使用完整风格库
+
+```sh
+python3 rushes.py install
+python3 rushes.py browse
+```
+
+已有完整离线包可跳过下载。`install` 会从 GitHub 下载约 53 MB 的[指定版本的上游仓库](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f)，并对选用的文件进行 SHA-256 校验。**已有本地库？** 用 `python3 rushes.py init --source "/path/to/cpp-3d-styles"` 替代 `install`，路径换成本地仓库目录。
+
+这个版本有 **630 份配方、630 张静帧，630 个编号均能找到 C++ 源码**。部分风格共用源码。另有 16 个备选实例，预先渲染好的 MP4 只有 **2 条**（编号 113、503）。其余风格可自行渲染。
+
+| 试一条命令 | 看什么 |
+| --- | --- |
+| `python3 rushes.py browse 503` | 点击播放，观察湿路面的倒影。 |
+| `python3 rushes.py extract 9 alt-glass --second` | 提取玻璃风格的备选实例，原库不变。 |
+| `python3 rushes.py search "water" --limit 4` | 比较同一关键词下的不同画法。 |
+
+想把 510 号风格改成竖屏？先写三段动作：
+
+```sh
+python3 rushes.py search "数字雨"
+python3 rushes.py show 510
+python3 rushes.py plan 510 --seconds 12 --aspect 9:16 \
+  --story "数字雨落进海湾 → 一条玻璃鳐翻身 → 尾波打乱最后一排数字" --out bay.md
+python3 rushes.py extract 510 study-510
+```
+
+打开 `bay.md`，能看到三段动作各占哪些帧、竖屏构图建议和改代码的起点。这份 12 秒竖屏计划**不会自动改写** 6 秒横屏渲染器。可把 510 换成其他有效编号，或用 `python3 rushes.py search --second` 查找有备选实例的风格。
+
+**运行前先审阅导入的 C++。** 渲染会以你的权限编译并执行本地代码，没有沙箱隔离。确认信任后，运行 `python3 study-510/render.py --out my-edit.mp4`。如果想从已审阅的原库直接渲染，可用 `python3 rushes.py render 510 --trust-source --out original.mp4`。
+
+## 来源
+
+[Shotfoil 许可](LICENSE) · [文件溯源](docs/PROVENANCE.md) · [测试范围与复现](docs/VERIFY.md)
+
+Shotfoil 是独立制作的配套工具。《潮汐星仪》为本项目原创，选装的 **C++ 3D Styles** 风格库来自 petergpt 及贡献者（© 2026）。分发上游材料时请保留[上游 MIT 声明](LICENSE.petergpt)，并核对[适用范围及排除项](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/README.md#licence)。

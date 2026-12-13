@@ -1,0 +1,10 @@
+.rushes/
+__pycache__/
+*.py[cod]
+*.o
+.DS_Store
+.venv/
+dist/
+*.mp4
+!explorer/orrery.mp4
+study-*/

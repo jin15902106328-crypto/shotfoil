@@ -1,2 +1,90 @@
-# shotfoil
-Browse 630 C++ visual styles, compare real renders, and cut editable shots offline.
+# Shotfoil
+
+[简体中文](README.zh-CN.md) · [Demo MP4](explorer/orrery.mp4) · [C++ scene](examples/tidal-orrery/main.cpp) · [Agent skill](skills/shotfoil/SKILL.md) · [Release notes](docs/RELEASE_NOTES.md)
+
+**Find a look, write a shot brief, then open the C++ and change the shot.** Shotfoil pairs a local style browser with an editable renderer. Start with the original six-second scene below, or connect the 630-style [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) library.
+
+[![Two renders of Tidal Orrery. The left moon has radius 0.185; the right moon has radius 0.115. More of the far ring is visible on the right.](docs/eclipse-ab.webp)](explorer/orrery.mp4)
+
+*Tidal Orrery* · Same camera and timing. Only `MOON_RADIUS` changed. Watch the blue arc disappear behind the moon.
+
+## Try it without a toolchain
+
+- **Source checkout or GitHub source ZIP:** unzip first if needed, then open `explorer/index.html` in a browser. The original example works offline.
+- **Full offline ZIP:** open `OPEN.html` after extraction to browse the included catalog. Keep the hidden `.rushes/` directory alongside it.
+
+In the original demo, click **Compare** and drag across frame 36. Select **Make a brief** to describe a new shot, or **Commands** to see CLI examples.
+
+![Shotfoil’s local style desk with the Tidal Orrery preview, shot details and frame strip](docs/explorer.png)
+
+## Make a visible edit without compiling
+
+In `explorer/index.html`, choose **Edit timing**. Select **6 s** and **16:9**. Select **Reverse source order**, set the second transition to **Dip to black**, click **Download plan.json**, and place that file next to `rushes.py`.
+
+Run this from the unpacked folder. You’ll need Python 3.10+, FFmpeg with `libx264`, and `ffprobe`. No pip packages are required.
+
+```sh
+python3 rushes.py cut plan.json --plate explorer/orrery.mp4 --out edit-01
+```
+
+Play `edit-01/cut.mp4` to see the dip as the second beat begins. Omit `--plate` to export edit files without encoding a movie. [Motion guide](docs/MOTION.md)
+
+## Render a second take from C++
+
+For this step, use Linux, macOS or WSL2 and add a C++20 compiler (`g++` or `clang++`) to the tools above.
+
+```sh
+python3 rushes.py doctor
+python3 rushes.py render demo --out take-a.mp4
+python3 rushes.py extract demo study-demo
+```
+
+In `study-demo/src/main.cpp`, change one line:
+
+```diff
+-constexpr float MOON_RADIUS = 0.185f;
++constexpr float MOON_RADIUS = 0.115f;
+```
+
+```sh
+python3 study-demo/render.py --out take-b.mp4
+```
+
+Compare the two files at **1.5 seconds** (frame 36). Each default render is a silent 960 × 540 H.264 MP4, 144 frames at 24 fps. Try `--width 320 --frames 3` for a quick pipeline check. Choose fresh output names on each run.
+
+## Explore the full catalog
+
+```sh
+python3 rushes.py install
+python3 rushes.py browse
+```
+
+Skip this download if you have the full offline ZIP. Otherwise, `install` downloads a [pinned upstream snapshot](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f) from GitHub (about 53 MB) and verifies the selected files with SHA-256. **Already have a local copy?** Substitute `python3 rushes.py init --source "/path/to/cpp-3d-styles"` for `install` and point it at your checkout.
+
+The pinned library has **630 recipes, 630 stills and C++ for all 630 styles**. Some styles share source files. There are 16 alternate examples and **two** pre-rendered MP4 previews (113 and 503). For other styles, render a clip yourself.
+
+| Try | What to look for |
+| --- | --- |
+| `python3 rushes.py browse 503` | Click Play to inspect the reflections on a wet street. |
+| `python3 rushes.py extract 9 alt-glass --second` | Extract an alternate glass study without changing your library. |
+| `python3 rushes.py search "water" --limit 4` | Compare different interpretations of one subject. |
+
+For a proposal in portrait format, try a three-beat rewrite of style 510:
+
+```sh
+python3 rushes.py search "digital rain"
+python3 rushes.py show 510
+python3 rushes.py plan 510 --seconds 12 --aspect 9:16 \
+  --story "Digits fall into the bay → A glass manta turns → Its wake scrambles the last row" --out bay.md
+python3 rushes.py extract 510 study-510
+```
+
+Open `bay.md` for three timed beats, framing notes and a starting point in the code. The 12-second vertical plan guides your edits. It does **not** change the six-second 16:9 renderer. Try other indexed IDs, or list alternate studies with `python3 rushes.py search --second`.
+
+**Review imported C++ before running it.** A render compiles and executes native code with your permissions. There is no sandbox. For a reviewed, trusted copy, run `python3 study-510/render.py --out my-edit.mp4`. To render straight from a trusted library, use `python3 rushes.py render 510 --trust-source --out original.mp4`.
+
+## Credits
+
+[Shotfoil license](LICENSE) · [File provenance](docs/PROVENANCE.md) · [Test coverage and reproduction](docs/VERIFY.md)
+
+Shotfoil is an independent companion to **C++ 3D Styles**, © 2026 petergpt and contributors. The optional catalog belongs to that project; *Tidal Orrery* is original to Shotfoil. Keep the [upstream MIT notice](LICENSE.petergpt) with redistributed upstream material and check the [scope and exclusions](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/README.md#licence).
