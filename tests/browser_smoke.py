@@ -60,6 +60,15 @@ def edit(page, path, vertical):
     for index, value in ((1, a), (2, b)):
         page.locator(f"#boundary{index}").fill(str(value))
     viewport(page)
+    command = page.locator(".cutNote code").inner_text()
+    plate = "" if vertical else " --plate explorer/orrery.mp4"
+    check(command == f"python3 rushes.py cut plan.json{plate} --out edit-01",
+          f"Unexpected editor command: {command}")
+    note = page.locator(".cutNote p").first.inner_text()
+    check("plan.json" in note and "rushes.py" in note, "Missing download location")
+    if not vertical:
+        for name in ("README.md", "README.zh-CN.md"):
+            check(command in (ROOT / name).read_text(encoding="utf-8"), f"Command missing from {name}")
     data = save_plan(page, path)
     repeat = path.with_suffix(".repeat.json")
     save_plan(page, repeat)

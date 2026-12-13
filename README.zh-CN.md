@@ -10,24 +10,33 @@
 
 ## 不装开发环境，先看一遍
 
-- **源码目录或 GitHub 源码包**：如有压缩先解压，在浏览器打开 `explorer/index.html`，离线看原创示例。
-- **完整离线包**：解压后打开 `OPEN.html` 浏览随包提供的风格库。请保留旁边的隐藏目录 `.rushes/`。
+[下载源码 ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip)，解压后用浏览器打开 **`explorer/index.html`**。原创样片可离线观看，不用装 Python 或编译器。
+
+如果你已从[发布页](https://github.com/lateyoungcrypto/shotfoil/releases)下载**完整离线包**，请打开 `OPEN.html`，并保留旁边的隐藏目录 `.rushes/`，里面有 630 种风格。
 
 点右上角「中文」切换界面。在原创示例中点「对比」，拖动滑块查看第 36 帧的变化。选「制作导演单」写下镜头想法，选「运行命令」查看对应的命令行示例。
 
 ![Shotfoil 镜头风格台：潮汐星仪预览、镜头参数和时间切片](docs/explorer.png)
 
-## 不编译，先动手剪一刀
+## 一条命令剪出第一版
 
-打开 `explorer/index.html`，选「编辑节奏」。选择 **6 秒、16:9**，勾选 **倒序取材**，把第二段的转场改为「淡入淡出」。点「下载 plan.json」，把文件放在 `rushes.py` 旁边。
+用内置样片和[示例剪辑单](examples/eclipse-cut.json)直接出片，不用编译、下载风格库或从网页导出文件。需要 Python 3.10 或更高版本、ffprobe，以及支持 `libx264` 和字幕滤镜 `ass` 的 FFmpeg，无需安装 pip 依赖。在 `rushes.py` 所在目录运行：
 
-在解压后的根目录运行以下命令。需要 Python 3.10 或更高版本、带 `libx264` 的 FFmpeg 和 `ffprobe`，无需安装 pip 依赖。
+```sh
+python3 rushes.py cut examples/eclipse-cut.json --plate explorer/orrery.mp4 --out take-01
+```
+
+打开 **`take-01/cut.mp4`**。这条 6 秒无声短片开头有「HIGH WATER」字幕，2 秒时画面淡黑，最后出现「EBB」。每次重跑请换一个新输出目录。
+
+### 自己调整节奏
+
+打开 `explorer/index.html`，选「编辑节奏」。选择 **6 秒、16:9**，勾选 **倒序取材**，把第二段的转场改为「淡入淡出」。点「下载 plan.json」，把最新下载的文件命名为 `plan.json`，放在 `rushes.py` 旁边，不要放进 `explorer/`。在 `rushes.py` 所在目录运行：
 
 ```sh
 python3 rushes.py cut plan.json --plate explorer/orrery.mp4 --out edit-01
 ```
 
-播放 `edit-01/cut.mp4`，第二段开始时画面会短暂淡黑。省略 `--plate` 只导出剪辑文件。[剪辑说明](docs/MOTION.md)
+播放 `edit-01/cut.mp4` 看自己的版本。去掉 `--plate explorer/orrery.mp4`，只用 Python 就能导出剪辑单、剪辑列表和字幕，不会生成视频。[剪辑说明](docs/MOTION.md)
 
 ## 改 C++，再拍一条
 

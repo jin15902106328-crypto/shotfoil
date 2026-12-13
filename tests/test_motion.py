@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from rushes import motion, planner, project
+from rushes import motion, planner, project, render
 
 CLI = Path(__file__).resolve().parents[1] / "rushes.py"
 
@@ -81,6 +81,36 @@ class MotionTests(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv("SHOTFOIL_TEST_CUT") == "1", "set SHOTFOIL_TEST_CUT=1 to render demo")
 class MovieTests(unittest.TestCase):
+    def test_renderer_rec709_samples(self):
+        # Compare decoded Y, Cb and Cr, not only the MP4 colour tags. Sample
+        # each bar at its centre to avoid chroma subsampling at the edges.
+        bars = [
+            ((255, 0, 0), (63, 102, 240)),
+            ((0, 255, 0), (173, 42, 26)),
+            ((0, 0, 255), (32, 240, 118)),
+            ((0, 0, 0), (16, 128, 128)),
+            ((255, 255, 255), (235, 128, 128)),
+        ]
+        width, height = 160, 90
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            movie = root / "bars.mp4"
+            line = b"".join(bytes(rgb) * 32 for rgb, _ in bars)
+            (root / "bars.rgb").write_bytes(line * height)
+            emit = "import sys; sys.stdout.buffer.write(open('bars.rgb', 'rb').read())"
+            render._encode(Path(sys.executable), ["-c", emit], root, movie, width, height, 1)
+            raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", movie, "-pix_fmt", "yuv420p",
+                                           "-threads", "1", "-f", "rawvideo", "-"], timeout=30)
+            area = width * height
+            self.assertEqual(len(raw), area * 3 // 2)
+            for i, (rgb, expected) in enumerate(bars):
+                x, y = i * 32 + 16, height // 2
+                uv = area + (y // 2) * (width // 2) + x // 2
+                actual = raw[y * width + x], raw[uv], raw[uv + area // 4]
+                with self.subTest(rgb=rgb):
+                    for sample, target in zip(actual, expected):
+                        self.assertAlmostEqual(sample, target, delta=3)
+
     def test_director_round_trip(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -10,24 +10,33 @@
 
 ## Try it without a toolchain
 
-- **Source checkout or GitHub source ZIP:** unzip first if needed, then open `explorer/index.html` in a browser. The original example works offline.
-- **Full offline ZIP:** open `OPEN.html` after extraction to browse the included catalog. Keep the hidden `.rushes/` directory alongside it.
+[Download the source ZIP](https://github.com/lateyoungcrypto/shotfoil/archive/refs/heads/main.zip), unzip it, and open **`explorer/index.html`** in a browser. The original scene works offline, no Python or compiler needed.
+
+If you already have the **full offline ZIP** from [Releases](https://github.com/lateyoungcrypto/shotfoil/releases), open `OPEN.html` instead. Keep the hidden `.rushes/` directory alongside it for the 630-style catalog.
 
 In the original demo, click **Compare** and drag across frame 36. Select **Make a brief** to describe a new shot, or **Commands** to see CLI examples.
 
 ![Shotfoil’s local style desk with the Tidal Orrery preview, shot details and frame strip](docs/explorer.png)
 
-## Make a visible edit without compiling
+## Make your first cut in one command
 
-In `explorer/index.html`, choose **Edit timing**. Select **6 s** and **16:9**. Select **Reverse source order**, set the second transition to **Dip to black**, click **Download plan.json**, and place that file next to `rushes.py`.
+From the folder containing `rushes.py`, recut the bundled movie with the [example plan](examples/eclipse-cut.json). No compiler, library download or browser export needed. Use Python 3.10+, ffprobe and FFmpeg with `libx264` and the `ass` filter for captions. No pip packages are required.
 
-Run this from the unpacked folder. You’ll need Python 3.10+, FFmpeg with `libx264`, and `ffprobe`. No pip packages are required.
+```sh
+python3 rushes.py cut examples/eclipse-cut.json --plate explorer/orrery.mp4 --out take-01
+```
+
+Open **`take-01/cut.mp4`**. Look for “HIGH WATER”, a dip to black at 2 seconds, then “EBB”. The six-second edit is silent. Use a new output folder for each run.
+
+### Try your own timing
+
+In `explorer/index.html`, choose **Edit timing**. Select **6 s** and **16:9**, check **Reverse source order**, and set the second transition to **Dip to black**. Click **Download plan.json**. Save the latest download as `plan.json` next to `rushes.py`, not inside `explorer/`. Run this in the same folder as `rushes.py`:
 
 ```sh
 python3 rushes.py cut plan.json --plate explorer/orrery.mp4 --out edit-01
 ```
 
-Play `edit-01/cut.mp4` to see the dip as the second beat begins. Omit `--plate` to export edit files without encoding a movie. [Motion guide](docs/MOTION.md)
+Play `edit-01/cut.mp4`. Without `--plate explorer/orrery.mp4`, Python alone exports the plan, edit list and subtitles, not a movie. [Motion guide](docs/MOTION.md)
 
 ## Render a second take from C++
 

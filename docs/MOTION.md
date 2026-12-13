@@ -2,15 +2,16 @@
 
 A **plate** is the existing movie you want to recut. The included six-second example opens on the middle two seconds, dips to black, returns to the first two seconds and ends on the last two. It uses the original Tidal Orrery example and needs no library download.
 
+From the folder containing `rushes.py`, use Python 3.10+, ffprobe and FFmpeg with `libx264` and the `ass` filter for captions. The plate is already rendered:
+
 ```sh
-python3 rushes.py render demo --width 640 --out tide.mp4
-python3 rushes.py cut examples/eclipse-cut.json --plate tide.mp4 --out take-01
+python3 rushes.py cut examples/eclipse-cut.json --plate explorer/orrery.mp4 --out take-01
 ```
 
-Open `take-01/cut.mp4`. In `take-01/plan.json`, change the second beat’s `transition` from `dip` to `cut`, or edit the captions. Use the original plate again so the text and compression are applied only once:
+Open `take-01/cut.mp4` and watch the dip at 2 seconds. In `take-01/plan.json`, change the second beat’s `transition` from `dip` to `cut`, or edit the captions. Use the original plate again so the text and compression are applied only once:
 
 ```sh
-python3 rushes.py cut take-01/plan.json --plate tide.mp4 --out take-02
+python3 rushes.py cut take-01/plan.json --plate explorer/orrery.mp4 --out take-02
 ```
 
 ## Start from your own story

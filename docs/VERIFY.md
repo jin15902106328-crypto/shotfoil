@@ -45,7 +45,7 @@ This compiles and runs #1, #50, #277, #500, #510 and #630. It checks H.264, dime
 
 ## Optional browser and editing checks
 
-The product does not require Playwright. To exercise the offline UI in a development environment with Python Playwright, a Chromium build that can play H.264, FFmpeg with libass/libx264, and ffprobe, run the following. The catalog argument is optional. Browser checks include desktop and two mobile sizes, reduced motion, repeatable edits, a captioned cut, and a measured dip to black.
+The product does not require Playwright. To exercise the offline UI in a development environment with Python Playwright, a Chromium build that can play H.264, FFmpeg with libass/libx264, and ffprobe, run the following. The catalog argument is optional. Browser checks include desktop and two mobile sizes, reduced motion, repeatable edits, the plan filename and matching quickstart command, a captioned cut, and a measured dip to black. The optional motion tests also check decoded limited-range Rec. 709 values for five RGB bars from the renderer.
 
 ```sh
 python3 tests/browser_smoke.py --chromium /path/to/chromium --catalog .rushes/explorer/index.html

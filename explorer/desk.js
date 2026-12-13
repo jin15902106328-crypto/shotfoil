@@ -45,8 +45,9 @@
     editCut:["Edit timing","编辑节奏"], editTitle:["Three-beat edit","三段式剪辑"], download:["Download plan.json","下载 plan.json"],
     dissolve:["Dip to black","淡入淡出"], cut:["Cut","硬切"], beat:["Beat","段落"], caption:["Caption","字幕"],
     tr:["Transition","转场"], boundary:["Cut point","切点"], unit:["frames","帧"], bad:["Use up to 80 plain characters. Avoid brackets, control codes and backslashes.","最多 80 个纯文本字符，避免尖括号、花括号、控制字符和反斜杠。"],
-    demoCut:["This six-second demo matches the supplied plate. Copy plan.json to the project folder, then run:","六秒时间线匹配内置样片。将 plan.json 移至项目目录，然后运行："],
-    planCut:["This exports edit timing and subtitles, not video. Rendering requires a 24 fps plate matching the duration and framing.","导出的是剪辑节奏和字幕，不是视频。渲染需匹配时长与画幅的 24 fps 素材。"],
+    savePlan:["Save your latest download as plan.json next to rushes.py. Run the command there. Use a new --out folder each time.","把最新下载的文件命名为 plan.json，放在 rushes.py 旁边。在该目录运行命令，每次换一个新的 --out 目录。"],
+    demoCut:["Open edit-01/cut.mp4 to see your cut.","打开 edit-01/cut.mp4 查看成片。"],
+    planCut:["Edit files only. For video, supply a matching 24 fps clip with --plate.","只导出剪辑文件。要生成视频，请用 --plate 指定时长和画幅匹配的 24 fps 素材。"],
     first:["Establish","开场"], middle:["Turn","转折"], last:["Resolve","收束"],
     desk: ["Style desk", "镜头风格台"], sheet: ["Contact sheet", "风格选片"],
     add: ["Add a local library","导入本地风格库"], strip: ["Frame strip","时间切片"],
@@ -313,12 +314,12 @@
         hints[i].textContent=t("boundary")+" "+(i+1)+" · "+edges[i+1]+"f";
       }
       sourceStarts.textContent=t("sourceFrames")+" · "+[0,1,2].map(i=>sourceIn(edges,i)).join(" / ");
-      const hint=el("p",t(rejected?"bad":compatible?"demoCut":"planCut"));
+      const hint=el("p",t(rejected?"bad":"savePlan"));
       if (rejected) hint.className="warn";
       notice.replaceChildren(hint);
       if (!rejected) {
-        const line=cli+"cut plan.json --out edited"+(compatible?" --plate explorer/orrery.mp4":"");
-        notice.append(command("",line).lastElementChild);
+        const line=cli+"cut plan.json"+(compatible?" --plate explorer/orrery.mp4":"")+" --out edit-01";
+        notice.append(command(t("editCut"),line).lastElementChild,el("p",t(compatible?"demoCut":"planCut")));
       }
     }
     function download() {

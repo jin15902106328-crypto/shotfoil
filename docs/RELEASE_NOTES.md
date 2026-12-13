@@ -1,8 +1,16 @@
-# Shotfoil 0.1.0
+# Shotfoil 0.1.1
 
 [Quickstart](../README.md) · [中文快速上手](../README.zh-CN.md) · [Six-second example](../explorer/orrery.mp4)
 
-**Start with one shot.** Render *Tidal Orrery*, change the moon radius in an editable copy, and compare frame 36. The example, preview and C++ source work without a separate style download.
+**New in 0.1.1:** Recut the bundled movie in one command without compiling or downloading a plan. The English and Chinese editor now show where to save `plan.json` and use the same output directory as the quickstart. The renderer and export formats are unchanged.
+
+With Python 3.10+, ffprobe and FFmpeg (`libx264` and `ass`), run this beside `rushes.py`:
+
+```sh
+python3 rushes.py cut examples/eclipse-cut.json --plate explorer/orrery.mp4 --out take-01
+```
+
+Open `take-01/cut.mp4` and watch for the dip to black at 2 seconds. To see how a C++ change affects the shot, compare the two moon radii at frame 36 in the explorer.
 
 ### Choose the right download
 
@@ -27,12 +35,12 @@ Some upstream headers need small portability fixes. Shotfoil applies changes onl
 
 Read the source before running imported studies. The installer checks the selected upstream files against a pinned digest. This verifies content identity, not code safety. Local imports may differ. Rendered studies are **not sandboxed**.
 
-### Quickstart verification
+### Original 0.1.0 verification
 
 On Linux with Python 3.12.16, GCC 14.2.0 and FFmpeg 7.1.6, both original demo takes produced 144 frames at 960 × 540, 24 fps. The single-second range check produced 24 frames. A three-beat cut of the supplied plate with a dip on beat two yielded a black frame at index 32. Local indexing and a cached library verification found 630 entries without missing source or stills. These checks do not establish macOS or Windows compatibility. See [coverage and reproduction](VERIFY.md) for the separate style diagnostics.
 
 ### 中文摘要
 
-先用原创的《潮汐星仪》验证两次渲染的差别，再选择接入本地库或安装固定版本的上游库。630 个编号均可索引，但仅两条随库提供 MP4 预览。索引成功不代表所有环境逐片渲染通过。计划中的时长和画幅不会自动改写渲染代码。执行任何导入的 C++ 前请先审阅，程序不提供沙箱。
+0.1.1 可以直接用上方命令重剪内置样片，无需先导出剪辑单。编辑器和快速上手文档已统一自定义剪辑的输出目录。630 个编号均可索引，但仅两条随库提供 MP4 预览。索引成功不代表所有环境逐片渲染通过。计划中的时长和画幅不会自动改写渲染代码。执行任何导入的 C++ 前请先审阅，程序不提供沙箱。
 
 **Upstream:** C++ 3D Styles, © 2026 petergpt and contributors. [MIT notice](../LICENSE.petergpt) · [Scope](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/README.md#licence).
